@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  expat-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: expat-app
+    restart: unless-stopped
+    volumes:
+      # Montage des logs pour accès depuis l'hôte
+      - ./logs:/var/log/supervisor
+      # Pour le développement, vous pouvez monter le code source
+      # - ./app.py:/app/app.py
+    # ports:
+    #   - "8000:8000"  # Décommentez si votre application expose un port
+    environment:
+      - PYTHONUNBUFFERED=1
+    # networks:
+    #   - expat-network
+
+# networks:
+#   expat-network:
+#     driver: bridge

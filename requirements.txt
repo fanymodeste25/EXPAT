@@ -1,0 +1,2 @@
+# Dépendances Python pour EXPAT
+# Ajoutez vos dépendances ici
