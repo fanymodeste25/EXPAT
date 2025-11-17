@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPAT - Plateforme de Recrutement</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <span>EXPAT</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-briefcase"></i> Emplois</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-users"></i> Réseau</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-comments"></i> Messages</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-bell"></i> Notifications</a></li>
+            </ul>
+            <div class="nav-profile">
+                <img src="https://ui-avatars.com/api/?name=User&background=0a66c2&color=fff" alt="Profile">
+                <span>Profil</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="card profile-card">
+                        <div class="profile-banner"></div>
+                        <div class="profile-info">
+                            <img src="https://ui-avatars.com/api/?name=User&background=0a66c2&color=fff" alt="Profile" class="profile-avatar">
+                            <h3>Nom d'utilisateur</h3>
+                            <p class="profile-title">Développeur Web</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Connexions</span>
+                                    <span class="stat-value">500+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4><i class="fas fa-bookmark"></i> Mes articles</h4>
+                        <ul class="sidebar-list">
+                            <li><a href="#">Emplois sauvegardés</a></li>
+                            <li><a href="#">Groupes</a></li>
+                            <li><a href="#">Événements</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Feed -->
+                <section class="feed">
+                    <div class="card post-card">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=Entreprise&background=0a66c2&color=fff" alt="Company">
+                            <div class="post-info">
+                                <h4>Entreprise Tech</h4>
+                                <p class="post-meta">Recruteur • Il y a 2 heures</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <h3>Développeur Full Stack - CDI</h3>
+                            <p>Nous recherchons un développeur full stack passionné pour rejoindre notre équipe.
+                               Expérience avec React, Node.js et PostgreSQL souhaitée.</p>
+                            <div class="post-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Node.js</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="action-btn"><i class="fas fa-thumbs-up"></i> J'aime</button>
+                            <button class="action-btn"><i class="fas fa-comment"></i> Commenter</button>
+                            <button class="action-btn" onclick="openChat('Entreprise Tech', 'recruteur')"><i class="fas fa-paper-plane"></i> Contacter</button>
+                        </div>
+                    </div>
+
+                    <div class="card post-card">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=StartUp&background=057642&color=fff" alt="Company">
+                            <div class="post-info">
+                                <h4>StartUp Innovation</h4>
+                                <p class="post-meta">Recruteur • Il y a 5 heures</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <h3>Designer UX/UI - Remote</h3>
+                            <p>Rejoignez notre équipe créative ! Nous cherchons un designer UX/UI expérimenté
+                               pour travailler sur des projets innovants.</p>
+                            <div class="post-tags">
+                                <span class="tag">Figma</span>
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">Remote</span>
+                            </div>
+                        </div>
+                        <div class="post-actions">
+                            <button class="action-btn"><i class="fas fa-thumbs-up"></i> J'aime</button>
+                            <button class="action-btn"><i class="fas fa-comment"></i> Commenter</button>
+                            <button class="action-btn" onclick="openChat('StartUp Innovation', 'recruteur')"><i class="fas fa-paper-plane"></i> Contacter</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Sidebar -->
+                <aside class="right-sidebar">
+                    <div class="card">
+                        <h4><i class="fas fa-briefcase"></i> Emplois recommandés</h4>
+                        <div class="job-item">
+                            <h5>Développeur Python</h5>
+                            <p class="job-company">TechCorp</p>
+                            <p class="job-location">Paris, France</p>
+                        </div>
+                        <div class="job-item">
+                            <h5>Chef de Projet</h5>
+                            <p class="job-company">Digital Agency</p>
+                            <p class="job-location">Lyon, France</p>
+                        </div>
+                        <a href="#" class="show-more">Voir tous les emplois</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Button -->
+    <button class="chat-toggle" onclick="toggleChatList()">
+        <i class="fas fa-comments"></i>
+        <span class="chat-badge">2</span>
+    </button>
+
+    <!-- Chat List Modal -->
+    <div class="chat-list-modal" id="chatListModal">
+        <div class="chat-list-header">
+            <h3><i class="fas fa-comments"></i> Messages</h3>
+            <button class="close-btn" onclick="toggleChatList()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-contacts">
+            <div class="contact-item" onclick="openChat('Entreprise Tech', 'recruteur')">
+                <img src="https://ui-avatars.com/api/?name=Entreprise+Tech&background=0a66c2&color=fff" alt="Contact">
+                <div class="contact-info">
+                    <h4>Entreprise Tech</h4>
+                    <p class="last-message">Bonjour, êtes-vous intéressé...</p>
+                </div>
+                <span class="unread-badge">1</span>
+            </div>
+            <div class="contact-item" onclick="openChat('StartUp Innovation', 'recruteur')">
+                <img src="https://ui-avatars.com/api/?name=StartUp+Innovation&background=057642&color=fff" alt="Contact">
+                <div class="contact-info">
+                    <h4>StartUp Innovation</h4>
+                    <p class="last-message">Merci pour votre candidature</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <img src="https://ui-avatars.com/api/?name=Contact&background=0a66c2&color=fff" alt="Contact" id="chatAvatar">
+                <div>
+                    <h4 id="chatName">Contact</h4>
+                    <p class="chat-status">En ligne</p>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button class="icon-btn"><i class="fas fa-phone"></i></button>
+                <button class="icon-btn"><i class="fas fa-video"></i></button>
+                <button class="icon-btn" onclick="closeChat()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        <div class="chat-input">
+            <button class="icon-btn"><i class="fas fa-paperclip"></i></button>
+            <input type="text" id="messageInput" placeholder="Écrivez un message...">
+            <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
