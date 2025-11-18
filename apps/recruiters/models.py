@@ -2,7 +2,7 @@
 Recruiter and company models
 """
 from django.db import models
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator
 from apps.accounts.models import User
 
 
@@ -137,7 +137,7 @@ class RecruiterReview(models.Model):
         related_name='recruiter_reviews'
     )
     rating = models.IntegerField(
-        validators=[MinValueValidator(1), MinValueValidator(5)]
+        validators=[MinValueValidator(1), MaxValueValidator(5)]
     )
     title = models.CharField(max_length=200, blank=True, null=True)
     comment = models.TextField(blank=True, null=True)

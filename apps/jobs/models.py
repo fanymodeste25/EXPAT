@@ -5,6 +5,7 @@ from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 from apps.recruiters.models import Recruiter
 from apps.candidates.models import Candidate
+from apps.candidates.validators import validate_salary_range
 
 
 class Job(models.Model):
@@ -182,6 +183,12 @@ class Job(models.Model):
             models.Index(fields=['slug']),
             models.Index(fields=['-created_at']),
         ]
+
+    def clean(self):
+        """Validate model fields"""
+        super().clean()
+        # Validate salary range
+        validate_salary_range(self.salary_min, self.salary_max)
 
     def __str__(self):
         return f"{self.title} - {self.recruiter.company_name}"

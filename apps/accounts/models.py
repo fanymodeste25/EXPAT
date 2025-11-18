@@ -4,6 +4,7 @@ User and authentication models
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from .validators import validate_phone_number
 
 
 class User(AbstractUser):
@@ -23,7 +24,13 @@ class User(AbstractUser):
         default='candidate'
     )
     email = models.EmailField(_('email address'), unique=True)
-    phone = models.CharField(max_length=20, blank=True, null=True)
+    phone = models.CharField(
+        max_length=20,
+        blank=True,
+        null=True,
+        validators=[validate_phone_number],
+        help_text='Phone number in international format (e.g., +33612345678)'
+    )
     profile_picture = models.ImageField(
         upload_to='profiles/',
         blank=True,

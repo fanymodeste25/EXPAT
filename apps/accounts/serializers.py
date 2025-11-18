@@ -89,6 +89,38 @@ class ChangePasswordSerializer(serializers.Serializer):
         return attrs
 
 
+class PasswordResetRequestSerializer(serializers.Serializer):
+    """Serializer for password reset request"""
+    email = serializers.EmailField(required=True)
+
+    def validate_email(self, value):
+        """Validate that a user with this email exists"""
+        try:
+            User.objects.get(email=value)
+        except User.DoesNotExist:
+            # Don't reveal whether a user account exists or not
+            # But still validate the email format
+            pass
+        return value
+
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    """Serializer for password reset confirmation"""
+    token = serializers.CharField(required=True)
+    new_password = serializers.CharField(write_only=True, required=True, validators=[validate_password])
+    new_password_confirm = serializers.CharField(write_only=True, required=True)
+
+    def validate(self, attrs):
+        if attrs['new_password'] != attrs['new_password_confirm']:
+            raise serializers.ValidationError({"new_password": "Password fields didn't match."})
+        return attrs
+
+
+class EmailVerificationSerializer(serializers.Serializer):
+    """Serializer for email verification"""
+    token = serializers.CharField(required=True)
+
+
 class AuditLogSerializer(serializers.ModelSerializer):
     """Serializer for AuditLog"""
     user_email = serializers.EmailField(source='user.email', read_only=True)

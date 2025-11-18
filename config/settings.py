@@ -16,8 +16,8 @@ env = environ.Env(
 environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 
 # Security
-SECRET_KEY = env('SECRET_KEY', default='django-insecure-change-me-in-production')
-DEBUG = env('DEBUG', default=True)
+SECRET_KEY = env('SECRET_KEY')  # No default - must be set in environment
+DEBUG = env('DEBUG', default=False)  # Default to False for security
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
 
 # Application definition
@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     # Third-party apps
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
     'django_filters',
     'drf_spectacular',
@@ -155,7 +156,11 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_RATES': {
         'anon': '100/hour',
-        'user': '1000/hour'
+        'user': '1000/hour',
+        'login': '5/minute',  # Max 5 login attempts per minute
+        'register': '3/hour',  # Max 3 registrations per hour from same IP
+        'password_reset': '3/hour',  # Max 3 password reset requests per hour
+        'password_change': '5/hour',  # Max 5 password changes per hour
     }
 }
 
@@ -219,7 +224,8 @@ if SENTRY_DSN and not DEBUG:
         dsn=SENTRY_DSN,
         integrations=[DjangoIntegration()],
         traces_sample_rate=1.0,
-        send_default_pii=True
+        send_default_pii=False,  # Don't send PII to comply with privacy regulations
+        before_send=lambda event, hint: event  # Can add custom filtering here
     )
 
 # AWS S3 / Storage

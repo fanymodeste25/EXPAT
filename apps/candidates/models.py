@@ -4,7 +4,9 @@ Candidate profile models
 from django.db import models
 from django.contrib.postgres.fields import ArrayField
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.exceptions import ValidationError
 from apps.accounts.models import User
+from .validators import CVFileValidator, validate_date_range, validate_salary_range
 
 
 class Candidate(models.Model):
@@ -46,7 +48,13 @@ class Candidate(models.Model):
     )
 
     # CV and Documents
-    cv_file = models.FileField(upload_to='cvs/', blank=True, null=True)
+    cv_file = models.FileField(
+        upload_to='cvs/',
+        blank=True,
+        null=True,
+        validators=[CVFileValidator],
+        help_text='Upload your CV (PDF, DOC, DOCX, or TXT, max 5MB)'
+    )
     cv_text = models.TextField(blank=True, null=True)  # Extracted text for NLP
     cover_letter = models.TextField(blank=True, null=True)
     portfolio_url = models.URLField(blank=True, null=True)
@@ -113,6 +121,15 @@ class Candidate(models.Model):
     def __str__(self):
         return f"{self.user.full_name} - {self.title}"
 
+    def clean(self):
+        """Validate model fields"""
+        super().clean()
+        # Validate salary range
+        validate_salary_range(
+            self.min_salary_expectation,
+            self.max_salary_expectation
+        )
+
     def calculate_profile_completeness(self):
         """Calculate profile completeness percentage"""
         fields = [
@@ -158,6 +175,12 @@ class Experience(models.Model):
         db_table = 'candidate_experiences'
         ordering = ['-start_date']
 
+    def clean(self):
+        """Validate model fields"""
+        super().clean()
+        # Validate date range
+        validate_date_range(self.start_date, self.end_date, self.is_current)
+
     def __str__(self):
         return f"{self.candidate.user.full_name} - {self.title} at {self.company}"
 
@@ -197,6 +220,12 @@ class Education(models.Model):
     class Meta:
         db_table = 'candidate_education'
         ordering = ['-start_date']
+
+    def clean(self):
+        """Validate model fields"""
+        super().clean()
+        # Validate date range
+        validate_date_range(self.start_date, self.end_date, self.is_current)
 
     def __str__(self):
         return f"{self.candidate.user.full_name} - {self.degree} in {self.field_of_study}"
